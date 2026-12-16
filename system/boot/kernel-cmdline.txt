@@ -1,0 +1,1 @@
+root=PARTUUID=77b8bd98-4b7d-4ba9-9984-d84096c7b35c zswap.enabled=0 rw rootfstype=ext4 resume=UUID=165bae7a-df4d-4306-bd49-2cd141eb3cef resume_offset=2684928

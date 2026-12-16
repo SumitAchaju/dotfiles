@@ -1,0 +1,63 @@
+/* Catppuccin Mocha, to match hyprlock */
+* {
+	background-image: none;
+	box-shadow: none;
+	font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+	font-size: 16px;
+	font-weight: bold;
+}
+
+window {
+	background-color: rgba(17, 17, 27, 0.90); /* crust */
+}
+
+button {
+	color: #cdd6f4; /* text */
+	background-color: #1e1e2e; /* base */
+	border: 2px solid #313244; /* surface0 */
+	border-radius: 24px;
+	margin: 12px;
+	min-width: 210px; /* equal widths regardless of label length */
+	background-repeat: no-repeat;
+	background-position: center 42%;
+	background-size: 30%;
+	transition: all 0.25s ease;
+}
+
+button:focus, button:active, button:hover {
+	background-color: #313244; /* surface0 */
+	background-size: 36%;
+	outline-style: none;
+}
+
+/* Each button lights up in its own accent colour */
+#lock:hover, #lock:focus         { border-color: #b4befe; color: #b4befe; } /* lavender */
+#logout:hover, #logout:focus     { border-color: #89b4fa; color: #89b4fa; } /* blue */
+#suspend:hover, #suspend:focus   { border-color: #a6e3a1; color: #a6e3a1; } /* green */
+#hibernate:hover, #hibernate:focus { border-color: #94e2d5; color: #94e2d5; } /* teal */
+#reboot:hover, #reboot:focus     { border-color: #f9e2af; color: #f9e2af; } /* yellow */
+#shutdown:hover, #shutdown:focus { border-color: #f38ba8; color: #f38ba8; } /* red */
+
+#lock {
+	background-image: image(url("/usr/share/wlogout/icons/lock.png"), url("/usr/local/share/wlogout/icons/lock.png"));
+}
+
+#logout {
+	background-image: image(url("/usr/share/wlogout/icons/logout.png"), url("/usr/local/share/wlogout/icons/logout.png"));
+}
+
+#suspend {
+	background-image: image(url("/usr/share/wlogout/icons/suspend.png"), url("/usr/local/share/wlogout/icons/suspend.png"));
+}
+
+#hibernate {
+	background-image: image(url("/usr/share/wlogout/icons/hibernate.png"), url("/usr/local/share/wlogout/icons/hibernate.png"));
+}
+
+#reboot {
+	background-image: image(url("/usr/share/wlogout/icons/reboot.png"), url("/usr/local/share/wlogout/icons/reboot.png"));
+}
+
+#shutdown {
+	background-image: image(url("/usr/share/wlogout/icons/shutdown.png"), url("/usr/local/share/wlogout/icons/shutdown.png"));
+}

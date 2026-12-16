@@ -1,0 +1,324 @@
+/* swaync theme: "Serene Night" look on top of the stock stylesheet.
+   Colors come from colors.css (matugen, regenerated on SUPER+W). */
+@import url("file:///etc/xdg/swaync/style.css");
+@import url("colors.css");
+
+* {
+  font-family: "Noto Sans", "JetBrainsMono Nerd Font Propo", sans-serif;
+}
+
+:root {
+  --border-radius: 16px;
+  --font-size-body: 13px;
+  --font-size-summary: 14px;
+  --notification-icon-size: 44px;
+  --noti-bg-alpha: 0.88; /* translucent so the Hyprland blur rule shows through */
+  --notification-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  --card-bg: rgba(255, 255, 255, 0.045);
+  --card-bg-hover: rgba(255, 255, 255, 0.08);
+}
+
+/* ================= Shared card ================= */
+.notification-row {
+  outline: none;
+}
+
+.notification-row .notification-background {
+  padding: 4px 0;
+}
+
+.notification-row .notification-background .notification {
+  border-radius: var(--border-radius);
+  border: none;
+  box-shadow: none;
+}
+
+.notification-row .notification-background .notification .notification-default-action {
+  padding: 12px 14px;
+  border-radius: var(--border-radius);
+}
+
+/* icon sits in a dark rounded square */
+.notification-row .notification-background .notification .notification-default-action .notification-content .image {
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 12px;
+  padding: 6px;
+  margin: 0 14px 0 0;
+  -gtk-icon-size: 32px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .app-icon {
+  -gtk-icon-shadow: none;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  font-size: var(--font-size-summary);
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  font-size: 11px;
+  font-weight: normal;
+  color: var(--text-color-disabled);
+  margin: 2px 30px 0 8px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  font-size: var(--font-size-body);
+  color: var(--text-color-disabled);
+  margin-top: 3px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar trough {
+  min-height: 4px;
+  border-radius: 4px;
+  background: var(--noti-close-bg);
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar progress {
+  min-height: 4px;
+  border-radius: 4px;
+  background: var(--primary);
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .body-image {
+  background-color: transparent;
+  border-radius: 10px;
+}
+
+/* close: a plain X, like the mockup */
+.close-button {
+  min-width: 22px;
+  min-height: 22px;
+  margin: 12px 12px 0 0;
+  padding: 0;
+  background: transparent;
+  color: var(--text-color-disabled);
+  box-shadow: none;
+  border: none;
+}
+
+.close-button:hover {
+  background: var(--noti-close-bg);
+  color: var(--text-color);
+}
+
+/* action buttons: pills */
+.notification-row .notification-background .notification .notification-alt-actions {
+  padding: 0 10px 10px 10px;
+}
+
+.notification-row .notification-background .notification .notification-action {
+  margin: 0 4px;
+}
+
+.notification-row .notification-background .notification .notification-action > button {
+  background: var(--primary-container);
+  color: var(--text-color);
+  border: none;
+  border-radius: 100px;
+  min-height: 30px;
+  font-size: 12px;
+  font-weight: normal;
+  box-shadow: none;
+}
+
+.notification-row .notification-background .notification .notification-action > button:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* ================= Toasts ================= */
+.floating-notifications .notification-row .notification-background {
+  padding: 6px 12px;
+}
+
+.floating-notifications .notification-row .notification-background .notification {
+  background: rgba(var(--noti-bg), var(--noti-bg-alpha));
+  border: 1px solid var(--noti-border-color);
+  border-left: 3px solid var(--primary);
+  box-shadow: var(--notification-shadow);
+}
+
+.floating-notifications .notification-row .notification-background .notification.critical {
+  border-color: var(--error);
+}
+
+.floating-notifications .notification-row .notification-background .notification.low {
+  border-left-color: var(--text-color-disabled);
+}
+
+.floating-notifications .notification-row .notification-background .notification .notification-default-action:hover {
+  background: var(--card-bg);
+}
+
+/* ================= Notification center ================= */
+.control-center {
+  background: var(--cc-bg);
+  border: 1px solid var(--noti-border-color);
+  border-radius: 20px;
+  padding: 0;
+  box-shadow: var(--notification-shadow);
+}
+
+.control-center .control-center-list {
+  background: transparent;
+  margin: 0 12px;
+}
+
+.control-center .control-center-list-placeholder {
+  opacity: 0.55;
+  font-size: 14px;
+}
+
+.control-center .control-center-list .notification {
+  background: var(--card-bg);
+  box-shadow: none;
+}
+
+.control-center .control-center-list .notification .notification-default-action:hover {
+  background: var(--card-bg-hover);
+}
+
+.control-center .control-center-list .notification.critical {
+  border-left: 3px solid var(--error);
+}
+
+/* close X only on hover inside the center */
+.control-center .close-button {
+  opacity: 0;
+  transition: opacity 150ms ease-in-out;
+}
+
+.control-center .notification-row:hover .close-button {
+  opacity: 1;
+}
+
+/* title: "Notifications ............ Clear All" */
+.widget-title {
+  margin: 16px 16px 10px 16px;
+  padding: 0 4px;
+}
+
+.widget-title > label {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.widget-title > button {
+  background: transparent;
+  color: var(--text-color);
+  border: none;
+  box-shadow: none;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.widget-title > button:hover {
+  background: var(--noti-close-bg);
+}
+
+/* DND row with a divider line above it */
+.widget-dnd {
+  margin: 10px 16px 4px 16px;
+  padding: 14px 6px 6px 6px;
+  border-top: 1px solid var(--noti-border-color);
+  border-radius: 0;
+}
+
+.widget-dnd > label {
+  font-size: 14px;
+  color: var(--text-color);
+}
+
+.widget-dnd switch {
+  background: var(--noti-close-bg);
+  border: none;
+  border-radius: 100px;
+  min-height: 22px;
+}
+
+.widget-dnd switch slider {
+  background: var(--text-color);
+  border-radius: 100px;
+  min-width: 18px;
+  min-height: 18px;
+  margin: 2px;
+  box-shadow: none;
+}
+
+.widget-dnd switch:checked {
+  background: var(--primary);
+}
+
+.widget-dnd switch:checked slider {
+  background: var(--on-primary);
+}
+
+/* three big icon buttons */
+.widget-buttons-grid {
+  margin: 4px 12px 14px 12px;
+  padding: 4px 0 4px 0;
+}
+
+.widget-buttons-grid flowboxchild {
+  padding: 0 4px;
+}
+
+.widget-buttons-grid flowboxchild > button {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: none;
+  box-shadow: none;
+  border-radius: 14px;
+  padding: 10px 0;
+  font-family: "JetBrainsMono Nerd Font Propo";
+  font-size: 18px;
+}
+
+.widget-buttons-grid flowboxchild > button:hover {
+  background: var(--card-bg-hover);
+}
+
+/* bell = notification sound; dim it when muted */
+.widget-buttons-grid flowboxchild > button.toggle {
+  color: var(--text-color-disabled);
+}
+
+.widget-buttons-grid flowboxchild > button.toggle:checked {
+  color: var(--primary);
+}
+
+/* media player, if one is playing */
+.widget-mpris {
+  margin: 8px 16px 0 16px;
+}
+
+/* no square highlight behind a focused/hovered card */
+.notification-row:focus,
+.notification-row:hover,
+.notification-group,
+.notification-group:focus,
+.notification-group:hover,
+.notification-row .notification-background {
+  background: transparent;
+}
+
+.notification-row:focus *,
+.notification-group:focus * {
+  outline: none;
+}
+
+.notification-row,
+.notification-group,
+.notification-row *:focus-visible {
+  outline: none;
+}
+
+/* drop the small app badge on top of the icon, like the mockup */
+.notification-row .notification-background .notification .notification-default-action .notification-content .app-icon {
+  opacity: 0;
+}

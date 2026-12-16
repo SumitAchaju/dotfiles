@@ -1,0 +1,90 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "ignore-gtk-theme": true,
+  "positionX": "right",
+  "positionY": "bottom",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "layer-shell": true,
+  "layer-shell-cover-screen": true,
+  "cssPriority": "user",
+  "control-center-margin-top": 12,
+  "control-center-margin-bottom": 8,
+  "control-center-margin-right": 12,
+  "control-center-margin-left": 12,
+  "notification-2fa-action": true,
+  "notification-inline-replies": false,
+  "notification-icon-size": 44,
+  "notification-body-image-height": 100,
+  "notification-body-image-width": 200,
+  "timeout": 8,
+  "timeout-low": 4,
+  "timeout-critical": 0,
+  "fit-to-screen": false,
+  "relative-timestamps": true,
+  "control-center-width": 400,
+  "control-center-height": 560,
+  "notification-window-width": 420,
+  "keyboard-shortcuts": true,
+  "notification-grouping": false,
+  "image-visibility": "when-available",
+  "transition-time": 200,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "text-empty": "You're all caught up",
+  "script-fail-notify": true,
+  "scripts": {
+    "sound": {
+      "exec": "~/.config/swaync/notification-sound.sh",
+      "app-name": ".*"
+    }
+  },
+  "widgets": [
+    "title",
+    "notifications",
+    "mpris",
+    "dnd",
+    "buttons-grid"
+  ],
+  "widget-config": {
+    "notifications": {
+      "vexpand": true
+    },
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "Clear All  󰩺"
+    },
+    "dnd": {
+      "text": "󰖔   Do Not Disturb"
+    },
+    "mpris": {
+      "blacklist": [],
+      "autohide": true,
+      "show-album-art": "always",
+      "loop-carousel": false
+    },
+    "buttons-grid": {
+      "buttons-per-row": 3,
+      "actions": [
+        {
+          "label": "󰒓",
+          "command": "sh -c 'swaync-client -cp; nwg-look'"
+        },
+        {
+          "label": "󰂚",
+          "type": "toggle",
+          "command": "sh -c '[ \"$SWAYNC_TOGGLE_STATE\" = true ] && rm -f ~/.cache/swaync-muted || touch ~/.cache/swaync-muted'",
+          "update-command": "sh -c '[ -e ~/.cache/swaync-muted ] && echo false || echo true'",
+          "active": true
+        },
+        {
+          "label": "󰘮",
+          "command": "sh -c 'swaync-client -cp; pavucontrol'"
+        }
+      ]
+    }
+  },
+  "control-center-positionX": "right",
+  "control-center-positionY": "bottom"
+}

@@ -1,0 +1,13 @@
+brave-bin
+google-chrome
+grimblast-git
+hyprlock-git
+slack-desktop
+snappy-switcher
+supergfxctl
+visual-studio-code-bin
+wlogout
+workfolio
+workfolio-debug
+yay
+yay-debug

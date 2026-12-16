@@ -1,0 +1,10 @@
+# caches
+__pycache__/
+.mypy_cache/
+
+# local backups made while tweaking a config
+backup-*/
+
+# local-only files
+config/hypr/hyprland-wiki/
+config/hypr/battery-test.log
