@@ -8,10 +8,10 @@
 }
 
 window {
-    location: northeast;
-    anchor: northeast;
-    x-offset: -10px;
-    y-offset: 36px;
+    location: southeast;
+    anchor: southeast;
+    x-offset: -12px;
+    y-offset: -6px;
     width: 340px;
     background-color: @background;
     border: 1px;
